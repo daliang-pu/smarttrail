@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+egress.env
+credentials*.json
+
+# Node / frontend build artefacts (none today — vanilla JS, no build step)
+node_modules/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local run artefacts
+*.log
+*.jsonl

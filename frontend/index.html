@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTrail — Follow the trail smart money leaves on-chain</title>
+<meta name="description" content="SmartTrail is a public, real-time smart-money copy-trading terminal for Solana. Paper trading only — no wallet, no money, no risk.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">◉</span>
+    <div>
+      <h1>SmartTrail</h1>
+      <p class="tagline">Follow the trail smart money leaves on-chain.</p>
+    </div>
+  </div>
+  <div class="mode" id="mode-badge" title="LIVE = real on-chain feed. REPLAY = recorded session. OFFLINE = backend unreachable, showing the bundled replay copy.">
+    <span class="dot" id="mode-dot"></span>
+    <span id="mode-text">Connecting…</span>
+  </div>
+</header>
+
+<div id="offline-banner" class="banner hidden">
+  <strong>Feed offline — replay mode.</strong>
+  The backend is unreachable, so you are seeing a bundled replay of a
+  recorded session. No data is live right now. Paper trading still works.
+</div>
+
+<main>
+  <section class="panel" id="feed-panel">
+    <div class="panel-head">
+      <h2>Live smart-money feed</h2>
+      <span class="hint">Score ≥ 70 = hot signal. Every surfaced token is gate-checked.</span>
+    </div>
+    <div id="signals"></div>
+    <div id="feed"><p class="empty">Loading feed…</p></div>
+  </section>
+
+  <aside class="side">
+    <section class="panel" id="portfolio-panel">
+      <div class="panel-head"><h2>Paper portfolio</h2><span class="hint">10 SOL start · 1 SOL per copy</span></div>
+      <div class="pf-summary" id="pf-summary"></div>
+      <div id="positions"><p class="empty">No paper positions yet. Paper-copy a passed signal to start.</p></div>
+      <button id="pf-reset" class="btn ghost">Reset paper portfolio</button>
+      <p class="fineprint">Simulated only. Paper trading is not real trading and passing gates is not a recommendation. No financial advice.</p>
+    </section>
+
+    <section class="panel" id="leaderboard-panel">
+      <div class="panel-head"><h2>Wallet leaderboard</h2><span class="hint">25 tracked wallets · ave.ai stats</span></div>
+      <div id="leaderboard"><p class="empty">Loading wallets…</p></div>
+    </section>
+  </aside>
+</main>
+
+<section class="panel" id="detail-panel">
+  <div class="panel-head">
+    <h2 id="detail-title">Token detail</h2>
+    <button id="detail-close" class="btn ghost">Close</button>
+  </div>
+  <div id="detail-body"><p class="empty">Click a token in the feed to see its price, holders and the six safety gates.</p></div>
+</section>
+
+<footer>
+  <p>SmartTrail — Colosseum Eternal Winter 2026–27. Paper / simulated trading only. No wallet connection, no real funds, no financial advice.</p>
+  <p>Working title — the product name is not yet final. Backend: <code id="api-base-label"></code></p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

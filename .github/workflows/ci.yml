@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r server/requirements.txt
+      - name: Unit tests (gates + scoring)
+        run: cd server && python -m unittest discover -s tests -v
+      - name: No secrets check (no .env / key files tracked)
+        run: |
+          git ls-files | grep -Ei '\.env$|\.pem$|credentials.*\.json$' \
+            && { echo "ERROR: secret file tracked"; exit 1; } || echo "no secret files tracked"
